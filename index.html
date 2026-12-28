@@ -858,6 +858,46 @@ button.danger:hover{background:rgba(80,20,20,0.6);border-color:#c07070;}
 .config-hint{font-size:12px;color:var(--text-dim);margin-top:6px;font-style:italic;}
 .config-saved-msg{color:#80c070;font-size:12.5px;margin-top:8px;display:none;}
 
+.rank-note{font-size:13px;color:var(--text-dim);margin-bottom:10px;}
+.family-feed{list-style:none;margin:0 0 12px;padding:0;}
+.family-feed li{display:flex;gap:10px;align-items:baseline;border-left:3px solid;padding:7px 10px;margin-bottom:6px;}
+.family-feed-text{flex:1;min-width:0;overflow-wrap:anywhere;}
+.family-feed-date{font-size:12px;color:var(--text-dim);white-space:nowrap;}
+.familia-stats-grid{display:-webkit-grid;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1.3rem;}
+@media(max-width:800px){.familia-stats-grid{grid-template-columns:repeat(2,1fr);}}
+
+.rank-row{display:-webkit-flex;display:flex;align-items:center;gap:14px;padding:0.9rem 1.1rem;margin-bottom:10px;
+  background:-webkit-linear-gradient(135deg,rgba(26,16,7,0.95),rgba(18,10,3,0.97));
+  background:linear-gradient(135deg,rgba(26,16,7,0.95),rgba(18,10,3,0.97));
+  border:1px solid var(--border-gold);border-radius:var(--radius-md);
+}
+.rank-row.top1{border-color:var(--gold);box-shadow:0 0 16px rgba(201,168,76,0.25);}
+.rank-badge{font-size:20px;width:28px;text-align:center;flex-shrink:0;}
+.rank-info{-webkit-flex:1;flex:1;min-width:0;}
+.rank-name{font-family:var(--font-title);font-size:14.5px;color:var(--cream);}
+.rank-stats{display:-webkit-flex;display:flex;gap:18px;margin-top:6px;-webkit-flex-wrap:wrap;flex-wrap:wrap;font-size:12px;color:var(--text-sub);}
+.rank-stats strong{color:var(--gold-light);font-family:var(--font-title);font-size:13px;}
+
+.grouped-bar-chart{display:-webkit-flex;display:flex;align-items:flex-end;gap:5px;height:140px;}
+.grouped-bar-month{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+.grouped-bar-people{display:-webkit-flex;display:flex;align-items:flex-end;gap:2px;height:100%;width:100%;justify-content:center;}
+.grouped-bar{width:7px;border-radius:2px 2px 0 0;min-height:2px;}
+.grouped-legend{display:-webkit-flex;display:flex;gap:14px;margin-top:12px;-webkit-flex-wrap:wrap;flex-wrap:wrap;font-size:11.5px;color:var(--text-sub);}
+.grouped-legend-swatch{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:5px;}
+
+.reading-now-grid{display:-webkit-grid;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;}
+.reading-now-card{
+  background:-webkit-linear-gradient(135deg,rgba(26,16,7,0.95),rgba(18,10,3,0.97));
+  background:linear-gradient(135deg,rgba(26,16,7,0.95),rgba(18,10,3,0.97));
+  border:1px solid var(--border-gold);border-radius:var(--radius-md);padding:0.9rem;text-align:center;
+}
+.reading-now-name{font-family:var(--font-title);font-size:12.5px;color:var(--gold);letter-spacing:0.05em;margin-bottom:8px;}
+.reading-now-cover{width:70px;aspect-ratio:2/3;margin:0 auto 8px;border-radius:3px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.6);}
+.reading-now-cover img{width:100%;height:100%;object-fit:cover;display:block;}
+.reading-now-cover.no-img{display:-webkit-flex;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.reading-now-title{font-size:13px;color:var(--cream);line-height:1.3;}
+.reading-now-author{font-size:11px;font-style:italic;color:var(--text-sub);margin-top:2px;}
+
 @media(max-width:900px){
   .stats-grid-3{grid-template-columns:1fr;}
 }
@@ -961,6 +1001,7 @@ button.danger:hover{background:rgba(80,20,20,0.6);border-color:#c07070;}
       <button class="nav-item" data-tab="estatisticas" title="Estatísticas"><span class="nav-icon">📊</span><span class="nav-label">Estatísticas</span></button>
       <button class="nav-item" data-tab="generos" title="Gêneros"><span class="nav-icon">🏷️</span><span class="nav-label">Gêneros</span></button>
       <button class="nav-item" data-tab="autores" title="Autores"><span class="nav-icon">✒️</span><span class="nav-label">Autores</span></button>
+      <button class="nav-item" data-tab="familia" title="Família"><span class="nav-icon">👨‍👩‍👧</span><span class="nav-label">Família</span></button>
       <div class="nav-divider"></div>
       <button class="nav-item" data-tab="config" title="Configurações"><span class="nav-icon">⚙️</span><span class="nav-label">Configurações</span></button>
     </nav>
@@ -1059,6 +1100,11 @@ let selYear=(new Date()).getFullYear(),selMonth=(new Date()).getMonth()+1;
 let statsPeriod='ano';
 let heatmapYear=(new Date()).getFullYear();
 let genreFilter='';
+let shelfScope='meus'; // 'meus' | 'todos' | 'semdono'
+let allStats={};
+let allActiveSessions={};
+let familiaPeriod='mes';
+let familiaFeedLimit=20;
 let allSessions={},myActiveSession=null,myStats={currentStreak:0,longestStreak:0,lastSessionDate:''};
 let activeSessionListenerRef=null,statsListenerRef=null,goalsListenerRef=null,cronoTimerInterval=null,cronoSelectedBookId=null,cronoSearchTerm='',editingSessionId=null;
 let myGoals={annualBooks:0,monthlyPages:0};
@@ -1083,6 +1129,7 @@ function saveUser(n){
   var padrao = padronizarNome(n);
   if(padrao===currentUser)return;
   currentUser = padrao;
+  shelfScope = 'meus';
   localStorage.setItem('epv_user',padrao);
   attachUserListeners();
 }
@@ -1136,6 +1183,17 @@ sessionsRef.on('value',snap=>{
   allSessions=snap.val()||{};
   if(activeTab==='cronometro')renderCronometro();
   if(activeTab==='visao')renderVisaoGeral();
+  if(activeTab==='familia')renderFamilia();
+});
+
+statsRef.on('value',snap=>{
+  allStats=snap.val()||{};
+  if(activeTab==='familia')renderFamilia();
+});
+
+activeSessionsRef.on('value',snap=>{
+  allActiveSessions=snap.val()||{};
+  if(activeTab==='familia')renderFamilia();
 });
 
 function booksArr(){return Object.keys(books).map(function(id){return Object.assign({id:id},books[id]);});}
@@ -1155,15 +1213,84 @@ function naturalCompare(a, b) {
   return ax.length - bx.length;
 }
 
+/* owners = quem tem um exemplar; wishers = quem deseja. b.owner é o formato antigo, de dono único. */
+function namesFrom(map){return Object.keys(map||{}).map(function(k){return padronizarNome(map[k]);});}
+function ownersOf(b){return b.owners?namesFrom(b.owners):(b.owner&&!b.wishlist?[padronizarNome(b.owner)]:[]);}
+function wishersOf(b){return b.wishers?namesFrom(b.wishers):(b.owner&&b.wishlist?[padronizarNome(b.owner)]:[]);}
+function hasName(list,name){return list.some(function(n){return sKey(n)===sKey(name);});}
+function isOrphan(b){return !ownersOf(b).length&&!wishersOf(b).length;}
+function toMap(names){var m={};names.forEach(function(n){m[sKey(n)]=n;});return m;}
+function peopleFields(owners,wishers){
+  wishers=wishers.filter(function(n){return !hasName(owners,n);});
+  return {owners:toMap(owners),wishers:toMap(wishers),owner:null,wishlist:!owners.length&&wishers.length>0};
+}
+function inTab(b){
+  var wish=activeTab==='desejos';
+  if(shelfScope==='semdono')return isOrphan(b)&&(!!b.wishlist)===wish;
+  if(shelfScope==='meus'&&currentUser)return hasName(wish?wishersOf(b):ownersOf(b),currentUser);
+  return wish?(!!b.wishlist||wishersOf(b).length>0):!b.wishlist;
+}
+function shelfOwners(){
+  var names=detectAllUsers();
+  booksArr().forEach(function(b){ownersOf(b).concat(wishersOf(b)).forEach(function(n){if(!hasName(names,n))names.push(n);});});
+  return names;
+}
+function addMeAsOwner(book){
+  var owners=ownersOf(book);
+  if(!hasName(owners,currentUser))owners.push(currentUser);
+  return booksRef.child(book.id).update(peopleFields(owners,wishersOf(book)));
+}
+function renderScopeBar(bc){
+  var wish=activeTab==='desejos';
+  var orphans=booksArr().filter(function(b){return (!!b.wishlist)===wish&&isOrphan(b);}).length;
+  if(shelfScope==='semdono'&&!orphans){shelfScope='meus';render();return;}
+  var opts=[['meus',wish?'Meus desejos':'Minha estante'],['todos','Ver tudo']];
+  if(orphans)opts.push(['semdono','Sem dono ('+orphans+')']);
+  var bar=document.createElement('div');
+  bar.style.cssText='display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px;';
+  opts.forEach(function(o){
+    var btn=document.createElement('button');
+    var on=currentUser?shelfScope===o[0]:(shelfScope===o[0]||(o[0]==='todos'&&shelfScope==='meus'));
+    btn.className='tab-btn'+(on?' active':'');
+    btn.style.cssText='height:32px;padding:0 14px;';
+    btn.setAttribute('aria-pressed',on);
+    btn.textContent=o[1];
+    btn.onclick=function(){shelfScope=o[0];isolatedBookId=null;viewMode='grid';render();};
+    bar.appendChild(btn);
+  });
+  bc.insertBefore(bar,bc.firstChild);
+}
+function decorateOwner(book){
+  var card=document.getElementById('card-'+book.id);
+  if(!card)return;
+  var box=card.querySelector('.niche-content')||card;
+  var owners=ownersOf(book),wishers=wishersOf(book);
+  if(shelfScope==='todos'){
+    [[owners,'Na estante de '],[wishers,'Desejado por ']].forEach(function(g){
+      if(!g[0].length)return;
+      var tag=document.createElement('p');
+      tag.className='niche-author';
+      tag.textContent=g[1]+g[0].join(', ');
+      box.appendChild(tag);
+    });
+  }
+  if(currentUser&&shelfScope!=='meus'&&!hasName(owners,currentUser)){
+    var btn=document.createElement('button');
+    btn.className='no-open';
+    btn.style.cssText='margin:6px;font-size:12px;height:28px;padding:0 10px;';
+    btn.textContent='Eu tenho este';
+    btn.onclick=function(e){e.stopPropagation();addMeAsOwner(book);};
+    box.appendChild(btn);
+  }
+}
+
 function filtered(){
   if(viewMode==='list' && isolatedBookId && books[isolatedBookId]) {
     return [Object.assign({id:isolatedBookId}, books[isolatedBookId])];
   }
   var list=booksArr();
   
-  list = list.filter(function(b){
-    return activeTab==='desejos' ? (b.wishlist === true) : (!b.wishlist);
-  });
+  list = list.filter(inTab);
 
   if(filterStatus!=='Todos')list=list.filter(function(b){return myStatus(b)===filterStatus;});
   if(genreFilter)list=list.filter(function(b){return((b.genre||'').trim()||'Sem gênero')===genreFilter;});
@@ -1239,7 +1366,7 @@ function render(){
     return;
   }
 
-  if(activeTab==='metas'||activeTab==='estatisticas'||activeTab==='generos'||activeTab==='autores'||activeTab==='config'){
+  if(activeTab==='metas'||activeTab==='estatisticas'||activeTab==='generos'||activeTab==='autores'||activeTab==='config'||activeTab==='familia'){
     if(toolbar)toolbar.style.display='none';
     if(bookCountBar)bookCountBar.style.display='none';
     if(booksArea)booksArea.style.display='none';
@@ -1253,6 +1380,7 @@ function render(){
     else if(activeTab==='generos')renderGeneros();
     else if(activeTab==='autores')renderAutores();
     else if(activeTab==='config')renderConfiguracoes();
+    else if(activeTab==='familia')renderFamilia();
     return;
   }
 
@@ -1274,6 +1402,7 @@ function render(){
     } else {
       bc.textContent=countText;
     }
+    renderScopeBar(bc);
   }
 
   var si=document.getElementById('search-input'),fs=document.getElementById('filter-status'),sm=document.getElementById('sort-mode');
@@ -1309,6 +1438,15 @@ function renderBackContainer() {
   }
 }
 
+function peopleChecks(label,cls,selected){
+  return '<fieldset style="border:0;padding:0;margin:0 0 12px;"><legend style="margin-bottom:6px;">'+label+'</legend>'
+    +shelfOwners().map(function(n){
+      return '<label style="display:inline-flex;gap:6px;align-items:center;margin-right:16px;"><input type="checkbox" class="'+cls+'" value="'+escHtml(n).replace(/"/g,'&quot;')+'"'+(hasName(selected,n)?' checked':'')+'/>'+escHtml(n)+'</label>';
+    }).join('')
+  +'</fieldset>';
+}
+function checkedNames(cls){return Array.prototype.map.call(document.querySelectorAll('.'+cls+':checked'),function(i){return i.value;});}
+
 function renderForm(){
   var area=document.getElementById('form-area');
   if(!editingId){area.innerHTML='';return;}
@@ -1340,11 +1478,8 @@ function renderForm(){
       +'<span class="ai-fill-hint">Digite pelo menos o título acima e clique aqui.</span>'
     +'</div>'
     +'<p class="ai-fill-status" id="ai-fill-status"></p>'
-    +'<div class="wish-row">'
-      +'<input type="checkbox" id="f-wishlist"'+(book.wishlist?' checked':'')+'/>'
-      +'<label for="f-wishlist">📌 Lista de desejos</label>'
-      +'<span class="wish-desc">— move o livro para a aba separada de desejos</span>'
-    +'</div>'
+    +peopleChecks('Quem tem este livro','f-owners',editingId==='new'?(activeTab==='desejos'||!currentUser?[]:[currentUser]):ownersOf(book))
+    +peopleChecks('Quem quer este livro (lista de desejos)','f-wishers',editingId==='new'?(activeTab==='desejos'&&currentUser?[currentUser]:[]):wishersOf(book))
     +'<div class="form-field" style="margin-bottom:12px;">'
       +'<label>Foto da capa</label>'
       +'<div class="cover-row">'
@@ -1383,7 +1518,19 @@ function renderForm(){
   };
   attachRemove();
   var del=document.getElementById('f-delete');
-  if(del)del.onclick=function(){var id=editingId;editingId=null;pendingCoverData=null;booksRef.child(id).remove();isolatedBookId=null;};
+  if(del)del.onclick=function(){
+    var mineO=ownersOf(book),mineW=wishersOf(book);
+    var others=mineO.concat(mineW).filter(function(n){return sKey(n)!==sKey(currentUser);});
+    var isMine=hasName(mineO.concat(mineW),currentUser);
+    if(others.length){
+      if(!isMine){alert('Este livro é de '+others.join(', ')+'. Para mudar, altere as marcações e salve.');return;}
+      if(!confirm('Outras pessoas usam este cadastro. Ele sairá só da sua estante e dos seus desejos. Continuar?'))return;
+      var keep=function(n){return sKey(n)!==sKey(currentUser);};
+      booksRef.child(editingId).update(peopleFields(mineO.filter(keep),mineW.filter(keep)));
+      editingId=null;pendingCoverData=null;isolatedBookId=null;render();return;
+    }
+    if(!confirm('Excluir este livro de vez?'))return;
+    var id=editingId;editingId=null;pendingCoverData=null;booksRef.child(id).remove();isolatedBookId=null;};
 }
 
 function aiFillForm(){
@@ -1482,22 +1629,34 @@ function saveForm(existing){
   var title=document.getElementById('f-title').value.trim();
   var author=document.getElementById('f-author').value.trim();
   var pages=parseInt(document.getElementById('f-pages').value,10);
-  var wishlist=document.getElementById('f-wishlist').checked;
+  var people=peopleFields(checkedNames('f-owners'),checkedNames('f-wishers'));
   var genreEl=document.getElementById('f-genre');
   var genre=genreEl?genreEl.value.trim():'';
   var errEl=document.getElementById('form-error');
   if(!title||!author||!pages||pages<=0){errEl.textContent='Preencha título, autor e páginas.';errEl.style.display='block';return;}
   errEl.style.display='none';
+  if(isOrphan(people)){errEl.textContent='Marque quem tem ou quer o livro (preencha seu nome antes, se não aparecer).';errEl.style.display='block';return;}
   
   if(editingId=='new'){
-    var nb={title:title,author:author,pages:pages,genre:genre,wishlist:wishlist,status:'Na estante',cover:pendingCoverData||'',createdAt:Date.now(),progress:{},ratings:{},statuses:{},dates:{}};
+    var norm=function(t){return (t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();};
+    var same=booksArr().filter(function(b){return norm(b.title)===norm(title)&&norm(b.author)===norm(author);})[0];
+    if(same&&confirm('"'+same.title+'" já está cadastrado. Adicionar as pessoas marcadas a esse cadastro?')){
+      var join=function(a,b){return a.concat(b.filter(function(n){return !hasName(a,n);}));};
+      var merged=peopleFields(join(ownersOf(same),checkedNames('f-owners')),join(wishersOf(same),checkedNames('f-wishers')));
+      booksRef.child(same.id).update(merged).then(function(){editingId=null;pendingCoverData=null;render();})
+        .catch(function(){errEl.textContent='Erro ao salvar.';errEl.style.display='block';});
+      return;
+    }
+    var nb={title:title,author:author,pages:pages,genre:genre,status:'Na estante',cover:pendingCoverData||'',createdAt:Date.now(),progress:{},ratings:{},statuses:{},dates:{}};
+    Object.assign(nb,people);
     booksRef.push(nb).then(function() {
        editingId=null;pendingCoverData=null;render();
     }).catch(function(){errEl.textContent='Erro ao salvar.';errEl.style.display='block';});
   } else {
-    var nb=Object.assign({},existing);
-    nb.title=title;nb.author=author;nb.pages=pages;nb.genre=genre;nb.wishlist=wishlist;nb.cover=pendingCoverData||'';delete nb.id;
-    booksRef.child(editingId).set(nb).then(function() {
+    // update() grava só os campos do formulário e não sobrescreve o progresso dos outros
+    var nb={title:title,author:author,pages:pages,genre:genre,cover:pendingCoverData||''};
+    Object.assign(nb,people);
+    booksRef.child(editingId).update(nb).then(function() {
        editingId=null;pendingCoverData=null;render();
     }).catch(function(){errEl.textContent='Erro ao salvar.';errEl.style.display='block';return;});
   }
@@ -1524,6 +1683,7 @@ function renderBooks(){
   }
 
   for(var k=0;k<list.length;k++){
+    decorateOwner(list[k]);
     (function(book){
       var card=document.getElementById('card-'+book.id);
       if(card)card.onclick=function(e){
@@ -1853,7 +2013,7 @@ function startSession(bookId){
   if(!book)return;
   var key=sKey(currentUser);
   var startPage=(book.progress&&book.progress[key]&&book.progress[key].page)||0;
-  var payload={bookId:bookId,bookTitle:book.title,bookAuthor:book.author||'',bookCover:book.cover||'',bookPages:book.pages,startTime:Date.now(),startPage:startPage,pagesReadSoFar:0,accumulatedSeconds:0,isPaused:false,lastResumeTime:Date.now()};
+  var payload={bookId:bookId,bookTitle:book.title,bookAuthor:book.author||'',bookCover:book.cover||'',bookPages:book.pages,startTime:Date.now(),startPage:startPage,currentPageInput:startPage,accumulatedSeconds:0,isPaused:false,lastResumeTime:Date.now()};
   showCronoError('');
   activeSessionsRef.child(key).set(payload).catch(function(err){
     showCronoError('Não foi possível iniciar a sessão: '+err.message+' (verifique as regras do Firebase para o caminho "activeSessions").');
@@ -1887,10 +2047,10 @@ function togglePauseSession(){
 function finishSession(){
   if(!myActiveSession||!currentUser)return;
   var key=sKey(currentUser);
-  var maxReadable=myActiveSession.bookPages-myActiveSession.startPage;
   var pageInput=document.getElementById('crono-pages-input');
-  var pagesRead=Math.max(0,Math.min(maxReadable,parseInt((pageInput&&pageInput.value)!=null?pageInput.value:myActiveSession.pagesReadSoFar,10)||0));
-  var endPage=myActiveSession.startPage+pagesRead;
+  var rawValue=(pageInput&&pageInput.value)!=null?pageInput.value:myActiveSession.currentPageInput;
+  var endPage=Math.max(myActiveSession.startPage,Math.min(myActiveSession.bookPages,parseInt(rawValue,10)||myActiveSession.startPage));
+  var pagesRead=endPage-myActiveSession.startPage;
   var endTime=Date.now();
   var durationSeconds=sessionElapsedSeconds(myActiveSession);
 
@@ -2034,8 +2194,8 @@ function renderCronometro(){
     var elapsedNow=sessionElapsedSeconds(myActiveSession);
     var cover=myActiveSession.bookCover;
     var coverHtml=cover?'<div class="crono-session-cover"><img src="'+cover+'"/></div>':'<div class="crono-session-cover no-img" style="background:'+cvColor(myActiveSession.bookTitle)+'">📖</div>';
-    var pagesReadSoFar=myActiveSession.pagesReadSoFar||0;
-    var previewPage=Math.min(myActiveSession.bookPages,myActiveSession.startPage+pagesReadSoFar);
+    var currentPageInput=myActiveSession.currentPageInput!=null?myActiveSession.currentPageInput:myActiveSession.startPage;
+    var pagesReadPreview=Math.max(0,currentPageInput-myActiveSession.startPage);
     var isPaused=!!myActiveSession.isPaused;
     html+='<div class="crono-session-title">Sessão atual'+(isPaused?' <span style="color:var(--amber);">· Pausada</span>':'')+'</div>'
       +'<div class="crono-session-body">'
@@ -2045,9 +2205,9 @@ function renderCronometro(){
           +'<div class="crono-session-book-author">'+escHtml(myActiveSession.bookAuthor||'')+'</div>'
           +'<div class="crono-session-meta">'
             +'<div class="crono-meta-item"><div class="crono-meta-label">TEMPO</div><div class="crono-meta-value" id="crono-live-timer" style="'+(isPaused?'opacity:0.55;':'')+'">'+elapsedDisplay(elapsedNow)+'</div></div>'
-            +'<div class="crono-meta-item"><div class="crono-meta-label">PÁGINAS LIDAS NESTA SESSÃO</div><div class="crono-meta-value"><input type="number" min="0" max="'+(myActiveSession.bookPages-myActiveSession.startPage)+'" id="crono-pages-input" value="'+pagesReadSoFar+'"/></div></div>'
+            +'<div class="crono-meta-item"><div class="crono-meta-label">PÁGINA EM QUE PAROU</div><div class="crono-meta-value"><input type="number" min="'+myActiveSession.startPage+'" max="'+myActiveSession.bookPages+'" id="crono-pages-input" value="'+currentPageInput+'"/></div></div>'
           +'</div>'
-          +'<p class="hint" id="crono-preview" style="margin-top:8px;">Começou na página '+myActiveSession.startPage+' → chega na página <strong>'+previewPage+'</strong> de '+myActiveSession.bookPages+'</p>'
+          +'<p class="hint" id="crono-preview" style="margin-top:8px;">Começou na página '+myActiveSession.startPage+' → já leu <strong>'+pagesReadPreview+'</strong> página'+(pagesReadPreview===1?'':'s')+' nesta sessão</p>'
         +'</div>'
         +'<div class="crono-session-actions" style="display:flex;gap:8px;flex-wrap:wrap;">'
           +'<button id="btn-pause-session">'+(isPaused?'▶ Retomar':'⏸ Pausar')+'</button>'
@@ -2093,17 +2253,16 @@ function renderCronometro(){
   var pageInputEl=document.getElementById('crono-pages-input');
   if(pageInputEl){
     pageInputEl.oninput=function(){
-      var maxReadable=myActiveSession.bookPages-myActiveSession.startPage;
-      var v=Math.max(0,Math.min(maxReadable,parseInt(pageInputEl.value,10)||0));
+      var v=Math.max(myActiveSession.startPage,Math.min(myActiveSession.bookPages,parseInt(pageInputEl.value,10)||myActiveSession.startPage));
+      var lidas=v-myActiveSession.startPage;
       var preview=document.getElementById('crono-preview');
-      if(preview)preview.innerHTML='Começou na página '+myActiveSession.startPage+' → chega na página <strong>'+(myActiveSession.startPage+v)+'</strong> de '+myActiveSession.bookPages;
+      if(preview)preview.innerHTML='Começou na página '+myActiveSession.startPage+' → já leu <strong>'+lidas+'</strong> página'+(lidas===1?'':'s')+' nesta sessão';
     };
     pageInputEl.onchange=function(){
       if(!myActiveSession)return;
-      var maxReadable=myActiveSession.bookPages-myActiveSession.startPage;
-      var v=Math.max(0,Math.min(maxReadable,parseInt(pageInputEl.value,10)||0));
+      var v=Math.max(myActiveSession.startPage,Math.min(myActiveSession.bookPages,parseInt(pageInputEl.value,10)||myActiveSession.startPage));
       pageInputEl.value=v;
-      activeSessionsRef.child(sKey(currentUser)).child('pagesReadSoFar').set(v).catch(function(err){
+      activeSessionsRef.child(sKey(currentUser)).child('currentPageInput').set(v).catch(function(err){
         showCronoError('Não foi possível salvar o progresso da sessão: '+err.message);
       });
     };
@@ -3098,6 +3257,7 @@ function renderAutores(){
   for(var i=0;i<rows.length;i++){
     (function(el){
       el.onclick=function(){
+        shelfScope='todos';
         searchTerm=el.getAttribute('data-author');
         genreFilter='';
         goToTab('estante');
@@ -3131,11 +3291,297 @@ function renderGeneros(){
   for(var i=0;i<rows.length;i++){
     (function(el){
       el.onclick=function(){
+        shelfScope='todos';
         genreFilter=el.getAttribute('data-genre');
         searchTerm='';
         goToTab('estante');
       };
     })(rows[i]);
+  }
+}
+
+/* ── FAMÍLIA ── */
+function detectAllUsers(){
+  var namesSet={};
+  Object.keys(allSessions).forEach(function(id){
+    var s=allSessions[id];
+    if(s.userName){var n=padronizarNome(s.userName);if(n)namesSet[n]=true;}
+  });
+  booksArr().forEach(function(b){
+    var p=b.progress||{},r=b.ratings||{},st=b.statuses||{},d=b.dates||{};
+    var keys=Object.keys(p).concat(Object.keys(r)).concat(Object.keys(st)).concat(Object.keys(d));
+    keys.forEach(function(k){
+      var name=(p[k]&&p[k].name)||k;
+      var n=padronizarNome(name);
+      if(n)namesSet[n]=true;
+    });
+  });
+  if(currentUser){var n2=padronizarNome(currentUser);if(n2)namesSet[n2]=true;}
+  return Object.keys(namesSet).filter(Boolean).sort(function(a,b){return a.localeCompare(b,'pt-BR');});
+}
+
+function sessionsForUserInPeriod(userKey,period){
+  var arr=Object.keys(allSessions).map(function(id){return Object.assign({id:id},allSessions[id]);})
+    .filter(function(s){return s.userKey===userKey;});
+  if(period==='tudo')return arr;
+  var now=new Date();
+  return arr.filter(function(s){
+    var d=new Date(s.createdAt||s.startTime);
+    if(period==='mes')return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();
+    return d.getFullYear()===now.getFullYear();
+  });
+}
+
+function booksFinishedForUserInPeriod(userKey,period){
+  var now=new Date();
+  return booksArr().filter(function(b){return !b.wishlist;}).filter(function(b){
+    var st=(b.statuses&&b.statuses[userKey])||null;
+    if(st!=='Lido')return false;
+    var dend=(b.dates&&b.dates[userKey]&&b.dates[userKey].end)||'';
+    if(!dend)return period==='tudo';
+    var dd=new Date(dend+'T00:00:00');
+    if(period==='mes')return dd.getFullYear()===now.getFullYear()&&dd.getMonth()===now.getMonth();
+    if(period==='ano')return dd.getFullYear()===now.getFullYear();
+    return true;
+  });
+}
+
+/* A sequência salva só muda ao encerrar uma sessão: se a última foi antes de ontem, ela já quebrou. */
+function activeStreak(stats){
+  if(!stats.lastSessionDate||daysBetween(stats.lastSessionDate,todayStr())>1)return 0;
+  return stats.currentStreak||0;
+}
+
+function userStatsForPeriod(name,period){
+  var key=sKey(name);
+  var sessions=sessionsForUserInPeriod(key,period);
+  var pages=0,seconds=0;
+  sessions.forEach(function(s){pages+=s.pagesRead||0;seconds+=s.durationSeconds||0;});
+  var books=booksFinishedForUserInPeriod(key,period).length;
+  var stats=allStats[key]||{};
+  return {name:name,key:key,books:books,pages:pages,seconds:seconds,streak:activeStreak(stats)};
+}
+
+var PEOPLE_COLORS=['#c9a84c','#6a9ac0','#c07a9a','#7ac07a','#c08a4a','#9a7ac0'];
+
+function monthlyBooksForYearByUser(year,userKey){
+  var counts=new Array(12).fill(0);
+  booksArr().filter(function(b){return !b.wishlist;}).forEach(function(b){
+    var dend=(b.dates&&b.dates[userKey]&&b.dates[userKey].end)||'';
+    if(dend&&b.statuses&&b.statuses[userKey]==='Lido'){
+      var dd=new Date(dend+'T00:00:00');
+      if(dd.getFullYear()===year)counts[dd.getMonth()]++;
+    }
+  });
+  return counts;
+}
+
+function groupedBooksByMonthHtml(users,year){
+  var seriesByUser=users.map(function(name){return{name:name,key:sKey(name),counts:monthlyBooksForYearByUser(year,sKey(name))};});
+  var maxCount=1;
+  seriesByUser.forEach(function(s){s.counts.forEach(function(c){if(c>maxCount)maxCount=c;});});
+  var html='<div class="grouped-bar-chart">';
+  for(var m=0;m<12;m++){
+    html+='<div class="grouped-bar-month"><div class="grouped-bar-people">';
+    seriesByUser.forEach(function(s,idx){
+      var h=Math.max(2,Math.round((s.counts[m]/maxCount)*100));
+      var color=PEOPLE_COLORS[idx%PEOPLE_COLORS.length];
+      html+='<div class="grouped-bar" style="height:'+h+'%;background:'+color+';" title="'+escHtml(s.name)+' — '+MONTH_NAMES[m]+': '+s.counts[m]+'"></div>';
+    });
+    html+='</div><div class="bar-chart-label">'+MONTH_NAMES[m].slice(0,3)+'</div></div>';
+  }
+  html+='</div>';
+  html+='<div class="grouped-legend">'+seriesByUser.map(function(s,idx){
+    return '<span><span class="grouped-legend-swatch" style="background:'+PEOPLE_COLORS[idx%PEOPLE_COLORS.length]+';"></span>'+escHtml(s.name)+'</span>';
+  }).join('')+'</div>';
+  return html;
+}
+
+function pickCurrentBookForUser(name){
+  var key=sKey(name);
+  var active=allActiveSessions[key];
+  if(active&&books[active.bookId])return Object.assign({id:active.bookId},books[active.bookId]);
+  var candidates=booksArr().filter(function(b){return !b.wishlist&&((b.statuses&&b.statuses[key])==='Lendo');});
+  if(candidates.length===0)return null;
+  var lastSessionByBook={};
+  Object.keys(allSessions).forEach(function(id){
+    var s=allSessions[id];
+    if(s.userKey===key)lastSessionByBook[s.bookId]=Math.max(lastSessionByBook[s.bookId]||0,s.createdAt||0);
+  });
+  candidates.sort(function(a,b){
+    var la=lastSessionByBook[a.id]||0,lb=lastSessionByBook[b.id]||0;
+    if(lb!==la)return lb-la;
+    return(b.createdAt||0)-(a.createdAt||0);
+  });
+  return candidates[0];
+}
+
+function bookTotalSecondsForUser(bookId,userKey){
+  var total=0;
+  Object.keys(allSessions).forEach(function(id){
+    var s=allSessions[id];
+    if(s.bookId===bookId&&s.userKey===userKey)total+=s.durationSeconds||0;
+  });
+  return total;
+}
+
+function readingNowGridHtml(users){
+  var cards=users.map(function(name){
+    var key=sKey(name);
+    var book=pickCurrentBookForUser(name);
+    if(!book){
+      return '<div class="reading-now-card"><div class="reading-now-name">'+escHtml(name)+'</div><p class="crono-empty-hint" style="padding:0.5rem 0;">Nada em andamento</p></div>';
+    }
+    var myPage=(book.progress&&book.progress[key]&&book.progress[key].page)||0;
+    var pct=book.pages?Math.min(100,Math.round(myPage/book.pages*100)):0;
+    var coverHtml=book.cover?'<div class="reading-now-cover"><img src="'+book.cover+'"/></div>':'<div class="reading-now-cover no-img" style="background:'+cvColor(book.title)+'">📖</div>';
+    return '<div class="reading-now-card">'
+      +'<div class="reading-now-name">'+escHtml(name)+'</div>'
+      +coverHtml
+      +'<div class="reading-now-title">'+escHtml(book.title)+'</div>'
+      +'<div class="reading-now-author">'+escHtml(book.author||'')+'</div>'
+      +'<div class="prog-track" style="margin-top:8px;"><div class="prog-fill" style="width:'+pct+'%"></div></div>'
+      +'<div class="reading-now-author" style="margin-top:4px;">'+myPage+'/'+book.pages+' ('+pct+'%)</div>'
+    +'</div>';
+  });
+  return '<div class="reading-now-grid">'+cards.join('')+'</div>';
+}
+
+function householdStreak(){
+  var daysSet={};
+  Object.keys(allSessions).forEach(function(id){
+    var s=allSessions[id];
+    var d=new Date(s.createdAt||s.startTime);
+    daysSet[d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())]=true;
+  });
+  var days=Object.keys(daysSet).sort();
+  if(days.length===0)return 0;
+  var today=todayStr();
+  var last=days[days.length-1];
+  if(last!==today&&daysBetween(last,today)>1)return 0;
+  var streak=1;
+  for(var i=days.length-1;i>0;i--){
+    if(daysBetween(days[i-1],days[i])===1)streak++;
+    else break;
+  }
+  return streak;
+}
+
+function buildFamilyFeed(users,period){
+  var events=[];
+  users.forEach(function(name){
+    var key=sKey(name);
+    var days={};
+    Object.keys(allSessions).forEach(function(id){
+      var s=allSessions[id];
+      if(s.userKey!==key)return;
+      var ts=s.createdAt||s.startTime;
+      var d=new Date(ts);
+      days[d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())]=true;
+      var pags=s.pagesRead||0;
+      events.push({ts:ts,name:name,icon:'⏱️',text:'leu '+formatDuration(s.durationSeconds||0)+' de '+(s.bookTitle||'um livro')+(pags?' ('+pags+' pág.)':'')});
+    });
+    booksFinishedForUserInPeriod(key,'tudo').forEach(function(b){
+      var end=(b.dates&&b.dates[key]&&b.dates[key].end)||'';
+      if(end)events.push({ts:new Date(end+'T23:59:59').getTime(),name:name,icon:'📕',text:'concluiu '+b.title});
+    });
+    var list=Object.keys(days).sort(),run=0;
+    for(var i=0;i<list.length;i++){
+      run=(i>0&&daysBetween(list[i-1],list[i])===1)?run+1:1;
+      var runEnds=i===list.length-1||daysBetween(list[i],list[i+1])!==1;
+      if(runEnds&&run>=3)events.push({ts:new Date(list[i]+'T23:59:58').getTime(),name:name,icon:'🔥',text:'leu '+run+' dias seguidos'});
+    }
+  });
+  return events.filter(function(e){return dateInPeriod(new Date(e.ts),period);})
+    .sort(function(a,b){return b.ts-a.ts;});
+}
+
+function familyFeedHtml(users,period){
+  var events=buildFamilyFeed(users,period);
+  if(events.length===0)return '<p class="crono-empty-hint">Nenhuma atividade neste período.</p>';
+  var html='<ul class="family-feed">';
+  events.slice(0,familiaFeedLimit).forEach(function(e){
+    var color=PEOPLE_COLORS[users.indexOf(e.name)%PEOPLE_COLORS.length];
+    var d=new Date(e.ts);
+    html+='<li style="border-left-color:'+color+';">'
+      +'<span aria-hidden="true">'+e.icon+'</span>'
+      +'<span class="family-feed-text"><strong style="color:'+color+';">'+escHtml(e.name)+'</strong> '+escHtml(e.text)+'</span>'
+      +'<span class="family-feed-date">'+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+'</span>'
+    +'</li>';
+  });
+  html+='</ul>';
+  if(events.length>familiaFeedLimit)html+='<button class="tab-btn" style="height:34px;padding:0 16px;" data-familia-more>Ver mais</button>';
+  return html;
+}
+
+function renderFamilia(){
+  var area=document.getElementById('placeholder-area');
+  if(!area)return;
+  var users=detectAllUsers();
+  var period=familiaPeriod;
+
+  var html='<div class="visao-wrap">';
+  html+='<div class="crono-intro"><h2>✦ Família ✦</h2><p>Como a leitura de vocês está evoluindo, juntos.</p></div>';
+
+  if(users.length===0){
+    html+='<p class="crono-empty-hint">Ainda não há dados suficientes de ninguém na estante.</p></div>';
+    area.innerHTML=html;
+    return;
+  }
+
+  html+='<div class="month-selector" style="justify-content:flex-start;">';
+  ['mes','ano','tudo'].forEach(function(p){
+    html+='<button class="tab-btn'+(period===p?' active':'')+'" style="height:34px;padding:0 16px;" data-familia-period="'+p+'">'+PERIOD_LABELS[p]+'</button>';
+  });
+  html+='</div>';
+
+  var perUser=users.map(function(name){return userStatsForPeriod(name,period);});
+  var totals={books:0,pages:0,seconds:0};
+  perUser.forEach(function(u){totals.books+=u.books;totals.pages+=u.pages;totals.seconds+=u.seconds;});
+  var hStreak=householdStreak();
+
+  html+='<div class="familia-stats-grid">'
+    +'<div class="crono-stat-card"><div class="crono-stat-label">Livros lidos (casa)</div><div class="crono-stat-value">'+totals.books+'</div></div>'
+    +'<div class="crono-stat-card"><div class="crono-stat-label">Páginas lidas (casa)</div><div class="crono-stat-value">'+totals.pages+'</div></div>'
+    +'<div class="crono-stat-card"><div class="crono-stat-label">Horas lidas (casa)</div><div class="crono-stat-value">'+formatDuration(totals.seconds)+'</div></div>'
+    +'<div class="crono-stat-card"><div class="crono-stat-label">Sequência da casa</div><div class="crono-stat-value">'+hStreak+'</div><div class="crono-stat-delta" style="color:var(--gold);">dias com alguém lendo</div></div>'
+  +'</div>';
+
+  var ranked=perUser.slice().sort(function(a,b){return b.pages-a.pages;});
+  var medals=['🥇','🥈','🥉'];
+  html+='<div class="chart-card"><h3>Ranking do período</h3><p class="rank-note">Ordenado pelas páginas registradas no cronômetro. Progresso atualizado manualmente não conta.</p>';
+  ranked.forEach(function(u,idx){
+    var medal=u.pages===0?'–':(idx<3?medals[idx]:(idx+1)+'º');
+    html+='<div class="rank-row'+(idx===0&&u.pages>0?' top1':'')+'">'
+      +'<div class="rank-badge">'+medal+'</div>'
+      +'<div class="rank-info">'
+        +'<div class="rank-name">'+escHtml(u.name)+'</div>'
+        +'<div class="rank-stats">'
+          +'<span><strong>'+u.books+'</strong> livro'+(u.books===1?'':'s')+'</span>'
+          +'<span><strong>'+u.pages+'</strong> pág.</span>'
+          +'<span><strong>'+formatDuration(u.seconds)+'</strong></span>'
+          +'<span><strong>'+u.streak+'</strong> dias seguidos</span>'
+        +'</div>'
+      +'</div>'
+    +'</div>';
+  });
+  html+='</div>';
+
+  html+='<div class="chart-card" style="margin-top:1.3rem;"><h3>Livros lidos por mês, por pessoa ('+(new Date()).getFullYear()+')</h3>'+groupedBooksByMonthHtml(users,(new Date()).getFullYear())+'</div>';
+
+  html+='<div class="chart-card" style="margin-top:1.3rem;"><h3>Lendo agora</h3>'+readingNowGridHtml(users)+'</div>';
+
+  html+='<div class="chart-card" style="margin-top:1.3rem;"><h3>Atividade da família</h3>'+familyFeedHtml(users,period)+'</div>';
+  html+='</div>';
+  area.innerHTML=html;
+
+  var moreBtn=area.querySelector('[data-familia-more]');
+  if(moreBtn)moreBtn.onclick=function(){familiaFeedLimit+=20;renderFamilia();};
+  var periodBtns=area.querySelectorAll('[data-familia-period]');
+  for(var pi=0;pi<periodBtns.length;pi++){
+    (function(btn){
+      btn.onclick=function(){familiaPeriod=btn.getAttribute('data-familia-period');familiaFeedLimit=20;renderFamilia();};
+    })(periodBtns[pi]);
   }
 }
 
